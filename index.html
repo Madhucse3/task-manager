@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Task Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="login-screen" class="login-container">
+        <div class="login-card">
+            <h2>System Login</h2>
+            <p id="login-error" class="error-msg"></p>
+            
+            <div class="input-group">
+                <label for="role-select">Select Your Role</label>
+                <select id="role-select">
+                    <option value="admin">Admin</option>
+                    <option value="manager">Manager</option>
+                    <option value="employee">Employee</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Enter username">
+            </div>
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter password">
+            </div>
+            <button onclick="handleLogin()">Login</button>
+        </div>
+    </div>
+
+    <div id="main-dashboard" class="dashboard-wrapper hidden">
+        
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-logo"></div>
+                <h2 id="user-role-display">Admin Panel</h2>
+            </div>
+            <ul>
+                <li class="nav-item active" onclick="switchTab('dashboard-view')">Dashboard</li>
+                <li class="nav-item" onclick="switchTab('projects-view')">Projects</li>
+                <li class="nav-item" onclick="switchTab('tasks-view')">Tasks</li>
+            </ul>
+            <div class="sidebar-footer">
+                <p>v2.4 Premium Active</p>
+            </div>
+        </aside>
+
+        <main class="content-area">
+            
+            <section id="dashboard-view" class="tab-content">
+                <div class="view-header">
+                    <h1>Performance Dashboard</h1>
+                    <p class="current-date" id="live-date">June 2026</p>
+                </div>
+                
+                <div class="dashboard-grid-top">
+                    <div class="progression-box">
+                        <div class="box-header">
+                            <h3>Overall Project Progression</h3>
+                            <span class="badge positive">+12% this week</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="project-progress" style="width: 75%;">75%</div>
+                        </div>
+                    </div>
+
+                    <div class="shortcuts-box">
+                        <h3>Quick Actions</h3>
+                        <div class="shortcut-buttons">
+                            <button onclick="switchTab('tasks-view')">+ New Task</button>
+                            <button onclick="simulateReportExport()" class="btn-secondary">Download Report</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="summary-panel">
+                    <div class="card total">
+                        <h3>Total Tasks</h3>
+                        <p id="total-count">3</p>
+                        <span class="card-meta">Assigned across all divisions</span>
+                    </div>
+                    <div class="card pending">
+                        <h3>Pending Tasks</h3>
+                        <p id="pending-count">2</p>
+                        <span class="card-meta">Awaiting review / In-flight</span>
+                    </div>
+                    <div class="card completed">
+                        <h3>Completed Tasks</h3>
+                        <p id="completed-count">1</p>
+                        <span class="card-meta">Archived & verified success</span>
+                    </div>
+                </div>
+
+                <div class="dashboard-split-grid">
+                    <div class="activity-feed">
+                        <h3>Live Project Updates</h3>
+                        <div class="timeline" id="activity-timeline">
+                            <div class="timeline-item">
+                                <span class="time">Just Now</span>
+                                <p><strong>System</strong> auto-calculated pending tasks and updated board metrics.</p>
+                            </div>
+                            <div class="timeline-item success">
+                                <span class="time">10 mins ago</span>
+                                <p><strong>Admin</strong> finalized repository migration for Project Alpha.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="analytics-preview">
+                        <h3>Resource Allocation Summary</h3>
+                        <div class="bar-chart-simulator">
+                            <div class="chart-row"><span class="label">Design</span><div class="row-bar" style="width: 85%;">85%</div></div>
+                            <div class="chart-row"><span class="label">Dev</span><div class="row-bar" style="width: 60%;">60%</div></div>
+                            <div class="chart-row"><span class="label">QA Testing</span><div class="row-bar" style="width: 40%;">40%</div></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="projects-view" class="tab-content hidden">
+                <h1>Project Overview & Reports</h1>
+                <div class="project-list-grid">
+                    <div class="project-report-card neon-border">
+                        <div class="project-card-header">
+                            <h3>Project Alpha</h3>
+                            <span class="status-indicator active-status">In Progress</span>
+                        </div>
+                        <p><strong>Team Members:</strong> <span class="member-count">5 Active Engineers</span></p>
+                        <p class="project-desc">Phase 1 structural asset architecture styling modeling is officially finalized. Core UI design interfaces are underway.</p>
+                        <div class="project-card-footer">
+                            <span>Deadline: July 2026</span>
+                        </div>
+                    </div>
+                    
+                    <div class="project-report-card">
+                        <div class="project-card-header">
+                            <h3>Beta Client Beta Version</h3>
+                            <span class="status-indicator planning-status">Planning Stage</span>
+                        </div>
+                        <p><strong>Team Members:</strong> <span class="member-count">3 Members</span></p>
+                        <p class="project-desc">Collecting scope matrices, drafting high-fidelity interface wireframes, and assessing dependency timelines.</p>
+                        <div class="project-card-footer">
+                            <span>Deadline: Sept 2026</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tasks-view" class="tab-content hidden">
+                <h1>Task Boards</h1>
+                
+                <div class="interactive-form-box">
+                    <input type="text" id="new-task-title" placeholder="What task needs to be done next?">
+                    <select id="task-priority">
+                        <option value="low">Low Priority</option>
+                        <option value="medium" selected>Medium Priority</option>
+                        <option value="high">High Priority</option>
+                    </select>
+                    <button onclick="addNewCustomTask()">+ Create Card</button>
+                </div>
+
+                <div class="kanban-board">
+                    <div class="board-column">
+                        <div class="column-title-row">
+                            <h2>To Do</h2>
+                            <span class="column-count-badge" id="todo-badge">2</span>
+                        </div>
+                        <div class="task-list" id="todo-list">
+                            <div class="task-card border-medium">
+                                <div class="task-card-header"><span class="priority-tag medium">Medium</span></div>
+                                <p>Design user onboarding flow</p>
+                                <div class="task-card-controls"><button onclick="moveTaskToDone(this)">✓ Mark Done</button></div>
+                            </div>
+                            <div class="task-card border-high">
+                                <div class="task-card-header"><span class="priority-tag high">High</span></div>
+                                <p>Write unit tests for authentication</p>
+                                <div class="task-card-controls"><button onclick="moveTaskToDone(this)">✓ Mark Done</button></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="board-column">
+                        <div class="column-title-row">
+                            <h2>Done</h2>
+                            <span class="column-count-badge" id="done-badge">1</span>
+                        </div>
+                        <div class="task-list" id="done-list">
+                            <div class="task-card completed-task">
+                                <div class="task-card-header"><span class="priority-tag low">Low</span></div>
+                                <p>Initialize source repository</p>
+                                <div class="task-card-controls"><button onclick="this.parentElement.parentElement.remove(); updateDashboardSummaryCount();" class="delete-btn">✕ Delete</button></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
